@@ -110,3 +110,5 @@ dialog::backdrop{background:#1b2335aa}
 .model-slot,.model-slot picture,.model-slot img{min-width:0;min-height:0}
 @media(max-width:650px){.stage-label{bottom:10px}}
 #start-hero:not([hidden]){display:block;position:absolute;top:9px;right:9px;padding-inline:10px;background:var(--panel)}
+
+.dock a,.dock button{min-width:0;width:clamp(64px,20vw,110px);padding-inline:4px;white-space:nowrap}

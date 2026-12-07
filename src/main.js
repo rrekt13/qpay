@@ -23,6 +23,7 @@ function setLocale(locale) {
   for (const [node,ru] of rtl) node.textContent = tr(ru,node.dataset.en);
   $('locale').textContent = tr('EN','RU');
   $('locale').setAttribute('aria-label',tr('EN, English','RU, Русский'));
+  $('dock-digital').setAttribute('aria-label',tr('Цифра, цифровые товары','Digital goods'));
   $('store-search').placeholder = tr('Приставка, карта, подписка','Console, card, subscription');
   $('store-search').setAttribute('aria-label',tr('Поиск по магазину','Search the shop'));
   labelHero();
