@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qhead Mobile</title>
+<link rel="stylesheet" href="/src/tokens.css">
+<link rel="stylesheet" href="/src/base.css">
+<link rel="stylesheet" href="/src/components.css">
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<header class="top container">
+<a class="wordmark" href="#home">Qhead <span>Mobile</span></a>
+<nav aria-label="Разделы"><a href="#catalog" data-en="Consoles">Приставки</a><a href="#digital" data-en="Digital goods">Цифровые товары</a></nav>
+<button id="admin-button" hidden data-admin>Управление</button>
+<button id="locale" type="button" aria-label="EN, English">EN</button>
+</header>
+<main class="container">
+<section class="hero" id="home">
+<div class="hero-copy">
+<h1 id="hero-title">Найдём консоль в Японии и привезём</h1>
+<p id="hero-description">Называем цену до оплаты. Можно заказать и технику из Китая.</p>
+<a class="action" href="#catalog" id="hero-action">Открыть каталог</a>
+<div class="pager" aria-label="Витрина"><button data-slide="0" aria-label="Приставки" aria-pressed="true"></button><button data-slide="1" aria-label="Подарочные карты" aria-pressed="false"></button></div>
+</div>
+<div class="stage" id="hero-stage">
+<div class="matrix"></div>
+<div class="model-slot" id="hero-model">
+<picture id="console-poster"><source srcset="/assets/hero-console.avif" type="image/avif"><img src="/assets/hero-console.webp" alt="Открытая портативная консоль" width="800" height="620" fetchpriority="high"></picture>
+<picture id="cards-poster" hidden><source srcset="/assets/hero-cards.avif" type="image/avif"><img src="/assets/hero-cards.webp" alt="Три подарочные карты" width="800" height="620"></picture>
+</div>
+<div class="stage-label"><span class="shipping" id="shipping">JPN</span><span class="lcd" id="hero-price">New Nintendo 3DS XL</span></div>
+<button class="text-button" id="start-hero" hidden data-en="View in 3D">Посмотреть в 3D</button>
+<span class="drag-hint" id="drag-hint" hidden data-en="Drag to rotate">Потяни, чтобы покрутить</span>
+</div>
+</section>
+<section class="stock">
+<div><h2 data-en="In stock in Moscow">В наличии в Москве</h2><p data-en="See what’s available today in our channel.">Актуальные товары в нашем канале.</p></div>
+<a class="secondary" href="https://t.me/QHeadMobile" data-en="On Telegram">В Telegram</a>
+</section>
+<section id="catalog" class="section">
+<h2 data-en="Consoles">Приставки</h2>
+<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="store-search" type="search" aria-label="Поиск по магазину" placeholder="Приставка, карта, подписка"></label>
+<p id="empty" hidden><span data-en="We don’t have that yet. Tell us what you’re looking for.">Такого пока нет. Напиши, что ищешь, найдём.</span> <button class="text-button" data-custom data-search-order data-en="Order">Заказать</button></p>
+<div class="filters" id="filters" aria-label="Бренды"></div>
+<div class="shelf" id="products"></div>
+</section>
+<section id="digital" class="section">
+<h2 data-en="Digital goods">Цифровые товары</h2>
+<div class="filters" id="digital-filters" aria-label="Категории"></div>
+<div class="shelf" id="digital-products"></div>
+</section>
+<section class="section" id="how">
+<h2 data-en="How ordering works">Как проходит заказ</h2>
+<ol class="steps">
+<li><strong data-en="Tell us what you want">Расскажи, что ищешь</strong><p data-en="Choose a model and condition or describe what you need.">Выбери модель и состояние или опиши свои пожелания.</p></li>
+<li><strong data-en="Review the offer">Посмотри предложение</strong><p data-en="We’ll agree on the price, what’s included, and the delivery estimate before payment.">Согласуем цену, комплект и ожидаемый срок до оплаты.</p></li>
+<li><strong data-en="Confirm your order">Подтверди заказ</strong><p data-en="Ask the manager to confirm the condition, screens, and buttons before shipping.">Перед отправкой можно уточнить у менеджера состояние корпуса, экранов и кнопок.</p></li>
+<li><strong data-en="Track your order">Следи за заказом</strong><p data-en="Open My orders or check messages from the bot.">Смотри статус в «Моих заказах» и в сообщениях от бота.</p></li>
+</ol>
+</section>
+
+<section class="section" id="reviews" aria-labelledby="reviews-title">
+<h2 id="reviews-title" data-en="Customer reviews">Отзывы покупателей</h2>
+<div class="reviews">
+<a href="https://t.me/FeedbackQHead/169"><img src="/assets/review-arrival.webp" width="734" height="88" loading="lazy" alt="Все приехало, рабочее, в отличном состоянии, рекомендую."><span data-en="Open review">Открыть отзыв</span></a>
+<a href="https://t.me/FeedbackQHead/173"><img src="/assets/review-wii.webp" width="734" height="172" loading="lazy" alt="Забрал Wii, все исправно работает, в магазине дали перепроверить."><span data-en="Open review">Открыть отзыв</span></a>
+</div>
+<a class="review-link" href="https://t.me/FeedbackQHead" data-en="All reviews on Telegram">Все отзывы в Telegram</a>
+</section>
+
+<footer><a href="https://t.me/qqhead" data-en="Ask about hardware">Спросить о технике</a><a href="https://t.me/QHeadCifra" data-en="Ask about digital goods">Спросить о цифровых товарах</a></footer>
+</main>
+<nav class="dock" aria-label="Быстрые действия">
+<a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 12h6m-3-3v6m7-3h.01"/></svg><span data-en="Catalog">Каталог</span></a>
+<button data-custom><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-en="Order">Заказать</span></button>
+<button data-orders><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 5h6"/></svg><span data-en="My orders">Мои заказы</span></button>
+</nav>
+<dialog id="item-dialog" aria-label="О товаре"><div class="dialog-title"><strong data-en="Item details">О товаре</strong><button data-close data-en="Close">Закрыть</button></div><div class="dialog-content" id="item-content"></div></dialog>
+<dialog id="order-dialog" aria-labelledby="order-title">
+<div class="dialog-title"><strong id="order-title" data-en="Order">Заказать</strong><button data-close data-en="Close">Закрыть</button></div>
+<div class="dialog-content">
+<p id="order-summary"></p>
+<form id="order-form">
+<div id="order-first">
+<label><span data-en="What are you looking for?">Что ищешь?</span><textarea id="wish" maxlength="1500"></textarea></label>
+<fieldset id="budget"><legend data-en="Budget, ₽">Бюджет, ₽</legend><div class="states"><label><input type="radio" name="budget" value="до 15 000 ₽"><span>≤ 15 000</span></label><label><input type="radio" name="budget" value="15 000–25 000 ₽"><span>15 000–25 000</span></label><label><input type="radio" name="budget" value="от 25 000 ₽"><span>≥ 25 000</span></label></div></fieldset>
+<button type="button" class="action" data-next data-en="Continue">Продолжить</button>
+</div>
+<div id="order-second" hidden>
+<label><span data-en="Color or region, optional">Цвет или регион, если важно</span><input id="region" maxlength="120"></label>
+<label><span data-en="Your name">Как к тебе обращаться</span><input id="customer-name" maxlength="50" autocomplete="given-name"></label>
+<button class="text-button" type="button" data-prev data-en="Back">Назад</button>
+<button class="action" type="submit" data-en="Send order">Отправить заказ</button>
+<p id="order-error" role="status"></p>
+</div>
+</form>
+<div id="complete" hidden><h2 data-en="Order sent">Заказ отправлен</h2><p id="receipt"></p><button class="secondary" data-orders data-en="My orders">Мои заказы</button><details id="snake"><summary>Snake</summary><canvas width="240" height="240" aria-label="Snake"></canvas><div class="snake-buttons"></div></details></div>
+</div>
+</dialog>
+<dialog id="my-orders-dialog" aria-labelledby="orders-title"><div class="dialog-title"><strong id="orders-title" data-en="My orders">Мои заказы</strong><button data-close data-en="Close">Закрыть</button></div><div class="dialog-content" id="my-orders-list"></div></dialog>
+<dialog id="owner-admin-dialog"><div class="dialog-title"><span>ПАНЕЛЬ QHEAD MOBILE</span><button class="close" data-close aria-label="Закрыть">Закрыть</button></div><div class="dialog-content owner-admin"><nav class="owner-tabs"><button class="filter active" data-owner-tab="orders">Заявки</button><button class="filter" data-owner-tab="products">Товары</button><button class="filter" data-owner-tab="categories">Категории</button></nav><section id="owner-tab-orders"><div id="owner-orders-list"></div></section><section id="owner-tab-products" hidden><div class="admin-form foxreload-import"><div class="field"><label for="foxreload-provider-category">Категория у FoxReload</label><select id="foxreload-provider-category"><option value="">Загрузка категорий…</option></select></div><div class="field"><label for="foxreload-query">Найти товар в выбранной категории</label><div class="admin-grid"><input id="foxreload-query" maxlength="80" placeholder="Steam, PSN, Xbox, Google Play…"><button class="filter" id="foxreload-search-button" type="button">Искать</button></div></div><div class="field"><label for="foxreload-category">Категория в Qhead Mobile</label><select id="foxreload-category"></select></div><div class="admin-products" id="foxreload-results"><small>Поиск только читает каталог поставщика. Импортированные позиции появятся скрытыми до проверки цены и публикации.</small></div></div><form id="owner-product-form" class="admin-form"><input type="hidden" id="owner-product-id"><div class="field"><label for="owner-product-type">Тип товара</label><select id="owner-product-type"><option value="console">Приставка / техника</option><option value="digital">Цифровой товар</option></select></div><div class="field" id="owner-category-field"><label for="owner-product-category">Категория цифрового товара</label><select id="owner-product-category"></select></div><div class="admin-grid"><div class="field"><label for="owner-product-name">Название</label><input id="owner-product-name" maxlength="100" required placeholder="New Nintendo 3DS XL"></div><div class="field"><label for="owner-product-brand">Бренд</label><input id="owner-product-brand" list="owner-console-brand-options" maxlength="60" placeholder="Nintendo"><datalist id="owner-console-brand-options"></datalist></div></div><div class="field"><label for="owner-product-variant">Версия / регион / номинал</label><input id="owner-product-variant" maxlength="100" placeholder="Модель, год или номинал"></div><div class="admin-grid"><div class="field"><label for="owner-product-price">Цена</label><input id="owner-product-price" maxlength="60" placeholder="Уточняется"></div><div class="field"><label for="owner-product-status">Наличие</label><select id="owner-product-status"><option>Под заказ</option><option>В наличии</option><option>Уточнить наличие</option><option>Временно нет</option><option>Скрыт</option></select></div></div><div class="field"><label for="owner-product-description">Описание</label><textarea id="owner-product-description" maxlength="500"></textarea></div><div class="field"><label for="owner-product-image">HTTPS-ссылка на фото</label><input id="owner-product-image" type="text" placeholder="https://..."><small id="owner-product-image-hint">Для приставки: квадрат 1000×1000 px, PNG/WebP/JPG, консоль целиком и по центру; прозрачный фон по возможности. До 2 МБ. Для SVG — квадратный viewBox 1024×1024.</small><label for="owner-product-file">Загрузить фото с устройства</label><input id="owner-product-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div><div class="admin-grid"><button class="action" type="submit">Сохранить товар</button><button class="filter" type="button" data-reset-owner>Новый товар</button></div></form><div id="owner-product-list" class="admin-products"></div></section><section id="owner-tab-categories" hidden><form id="owner-category-form" class="admin-form"><input type="hidden" id="owner-category-id"><div class="field"><label for="owner-category-type">Что добавляем</label><select id="owner-category-type"><option value="digital">Категория цифровых товаров</option><option value="console">Бренд приставок / техники</option></select></div><div class="field"><label for="owner-category-name">Название</label><input id="owner-category-name" maxlength="60" required placeholder="Например, Nintendo"><input id="owner-category-icon" maxlength="4" placeholder="Иконка: ◈"></div><button class="action" type="submit">Добавить / сохранить категорию</button></form><div id="owner-category-list" class="admin-products"></div></section></div></dialog>
+<dialog id="confirm-dialog" aria-labelledby="confirm-message"><form method="dialog" class="dialog-content"><p id="confirm-message"></p><button value="cancel" data-en="Cancel">Отмена</button><button value="accept" class="secondary" data-en="Confirm">Подтвердить</button></form></dialog>
+<dialog id="boot"><button id="boot-skip"><span>Loading modules</span><span>Checking uptime</span><span>System online</span><small data-en="Tap to skip">Коснись, чтобы пропустить</small></button></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
+
+
+

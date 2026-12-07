@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"vite build && node stage-build.mjs","model":"node generate-model.mjs"},"dependencies":{"three":"0.180.0","meshoptimizer":"1.3.0"},"devDependencies":{"vite":"7.2.2","@gltf-transform/core":"4.5.1","@gltf-transform/extensions":"4.5.1","@gltf-transform/functions":"4.5.1"}}

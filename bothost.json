@@ -1,0 +1,6 @@
+{
+  "main": "bot.py",
+  "language": "python",
+  "python_version": "3.11",
+  "port": 3000
+}
