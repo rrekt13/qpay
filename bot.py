@@ -30,9 +30,6 @@ DATA_DIR = Path(os.environ.get("DATA_DIR", str(Path(__file__).resolve().parent /
 PUBLIC_ASSETS_DIR = Path(__file__).resolve().parent / "public" / "assets"
 PUBLIC_ASSETS = {
     "new-nintendo-3ds-xl-transparent.png": "image/png",
-    "xbox-gift-card.jpg": "image/jpeg",
-    "playstation-store-card.jpg": "image/jpeg",
-    "zelda-ocarina-dual-screen.jpg": "image/jpeg",
     "qhead-mobile-logo.png": "image/png",
 }
 CATALOG_FILE = DATA_DIR / "digital-catalog.json"
@@ -252,18 +249,19 @@ def answer_callback(callback_id, text=""):
 
 
 def load_catalog():
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if not CATALOG_FILE.exists():
-        save_catalog(DEFAULT_CATALOG)
-    try:
-        with CATALOG_FILE.open("r", encoding="utf-8") as file:
-            catalog = json.load(file)
-        if not isinstance(catalog.get("categories"), list) or not isinstance(catalog.get("products"), list):
-            raise ValueError("Invalid catalog structure")
-        return catalog
-    except (OSError, json.JSONDecodeError, ValueError):
-        save_catalog(DEFAULT_CATALOG)
-        return json.loads(json.dumps(DEFAULT_CATALOG, ensure_ascii=False))
+    with DATA_LOCK:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        if not CATALOG_FILE.exists():
+            save_catalog(DEFAULT_CATALOG)
+        try:
+            with CATALOG_FILE.open("r", encoding="utf-8") as file:
+                catalog = json.load(file)
+            if not isinstance(catalog.get("categories"), list) or not isinstance(catalog.get("products"), list):
+                raise ValueError("Invalid catalog structure")
+            return catalog
+        except (OSError, json.JSONDecodeError, ValueError):
+            save_catalog(DEFAULT_CATALOG)
+            return json.loads(json.dumps(DEFAULT_CATALOG, ensure_ascii=False))
 
 
 def save_catalog(catalog):
@@ -380,14 +378,14 @@ def main_keyboard():
 
 
 def main_menu(chat_id):
-    send_message(
-        chat_id,
-        "QHEAD MOBILE\n\n"
-        "🕹 Техника из Японии и Китая — оставь заявку и укажи пожелания.\n"
-        "🎁 Цифровые товары — выбери категорию, товар и регион. Сейчас заказ подтверждается менеджером.",
-        main_keyboard(),
-    )
-
+    rows = [
+        [{"text": "Техника под заказ", "callback_data": "new_request"}, {"text": "Цифровые товары", "callback_data": "digital:open"}],
+        [{"text": "Мои заказы", "callback_data": "my_orders"}, {"text": "В наличии в Москве", "url": CHANNEL_URL}],
+        [{"text": "Поддержка", "callback_data": "support"}],
+    ]
+    if APP_URL.startswith("https://"):
+        rows.insert(0, [{"text": "Открыть в веб", "web_app": {"url": APP_URL}}])
+    send_message(chat_id, "Qhead Mobile\n\nВыбери, что хочешь открыть.", {"inline_keyboard": rows})
 
 def show_support(chat_id):
     send_message(chat_id, "Выбери поддержку по типу заказа:", {"inline_keyboard": [
@@ -934,7 +932,7 @@ def handle_callback(callback):
         if selected == state.get("answer"):
             mark_captcha_verified(user_id)
             USER_STATE.pop(user_id, None)
-            send_message(chat_id, "Проверка пройдена. Добро пожаловать в Qhead Mobile!", main_keyboard())
+            main_menu(chat_id)
         else:
             tries = int(state.get("captcha_tries", 0)) + 1
             if tries >= 3:
@@ -948,6 +946,10 @@ def handle_callback(callback):
         return
     if data == "menu":
         main_menu(chat_id)
+    elif data == "my_orders":
+        show_client_orders(chat_id, user_id)
+    elif data == "support":
+        show_support(chat_id)
     elif data == "new_request":
         start_custom_request(chat_id, user_id)
     elif data == "how":
@@ -1203,7 +1205,7 @@ class MiniAppHandler(BaseHTTPRequestHandler):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
             self.send_header("X-Frame-Options", "DENY")
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://telegram.org; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://telegram.org; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
             self.end_headers()
             self.wfile.write(body)
             return
@@ -1271,7 +1273,10 @@ class MiniAppHandler(BaseHTTPRequestHandler):
             asset_prefix = "/public/assets/" if path.startswith("/public/assets/") else "/assets/"
             name = path[len(asset_prefix):]
             mime = PUBLIC_ASSETS.get(name)
-            if re.fullmatch(r"qhead-[A-Za-z0-9_\-]+\.(js|css)", name):
+            immutable = bool(re.fullmatch(r"digital-[a-z0-9-]+-(?:400|800)-[a-f0-9]{12}\.(webp|avif)", name))
+            if immutable:
+                mime = "image/avif" if name.endswith(".avif") else "image/webp"
+            elif re.fullmatch(r"qhead-[A-Za-z0-9_\-]+\.(js|css)", name):
                 mime = "text/javascript; charset=utf-8" if name.endswith(".js") else "text/css; charset=utf-8"
             elif re.fullmatch(r"(?:unbounded|onest|DSEG7)[A-Za-z0-9_\-]+\.woff2", name):
                 mime = "font/woff2"
@@ -1279,6 +1284,8 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                 mime = "image/avif" if name.endswith(".avif") else "image/webp"
             elif name == "console.glb":
                 mime = "model/gltf-binary"
+            if name in ("hero-xbox.webp", "hero-ps.webp", "hero-steam.webp"):
+                mime = None
             if not mime:
                 self.send_error(404)
                 return
@@ -1307,7 +1314,7 @@ class MiniAppHandler(BaseHTTPRequestHandler):
             if compressed:
                 self.send_header("Content-Encoding", "gzip")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Cache-Control", "no-cache" if name.startswith("qhead-") else "public, max-age=86400")
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable" if immutable else ("no-cache" if name.startswith("qhead-") else "public, max-age=86400"))
             self.end_headers()
             self.wfile.write(body)
             return
@@ -1590,6 +1597,23 @@ class MiniAppHandler(BaseHTTPRequestHandler):
     def update_catalog(self, payload):
         entity = str(payload.get("entity", ""))
         action = str(payload.get("action", "save"))
+        image_fields = {}
+        if action == "save" and entity in ("category", "product") and "image" in payload:
+            image = str(payload.get("image") or "").strip()
+            if image:
+                if not re.fullmatch(r"/uploads/[a-f0-9-]{36}\.(png|jpg|webp|svg)", image):
+                    self.send_json(400, {"error": "invalid_image_url"})
+                    return
+                if not (UPLOAD_DIR / image.rsplit("/", 1)[1]).is_file():
+                    self.send_json(400, {"error": "invalid_image_url"})
+                    return
+                license_note = str(payload.get("image_license") or "").strip()[:500]
+                if not license_note:
+                    self.send_json(400, {"error": "image_license_required"})
+                    return
+                image_fields = {"image": image, "image_license": license_note}
+            elif entity == "category":
+                image_fields = {"image": "", "image_license": ""}
         if entity == "category":
             category_type = str(payload.get("type", "digital"))
             if action not in ("save", "delete"):
@@ -1615,7 +1639,7 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                         return
                     if existing:
                         old_name = str(existing.get("name", ""))
-                        existing.update({"name": name, "icon": str(payload.get("icon", existing.get("icon", "◇")))[:4]})
+                        existing.update({"name": name, "icon": str(payload.get("icon", existing.get("icon", "◇")))[:4], **image_fields})
                         if old_name != name:
                             products = console_products()
                             for product in products:
@@ -1623,7 +1647,7 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                                     product["brand"] = name
                             write_json(CONSOLE_FILE, products)
                     else:
-                        categories.append({"id": f"{slugify(name)}-{uuid.uuid4().hex[:8]}", "name": name, "icon": str(payload.get("icon", "◇"))[:4]})
+                        categories.append({"id": f"{slugify(name)}-{uuid.uuid4().hex[:8]}", "name": name, "icon": str(payload.get("icon", "◇"))[:4], **image_fields})
                 write_json(CONSOLE_CATEGORIES_FILE, categories)
                 self.send_json(200, {"ok": True})
                 return
@@ -1646,14 +1670,14 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                     if duplicate:
                         self.send_json(409, {"error": "category_exists"})
                         return
-                    item.update({"name": name, "icon": str(payload.get("icon", item.get("icon", "◇")))[:4]})
+                    item.update({"name": name, "icon": str(payload.get("icon", item.get("icon", "◇")))[:4], **image_fields})
                 else:
                     duplicate = next((c for c in data["categories"] if str(c.get("name", "")).casefold() == name.casefold()), None)
                     if duplicate:
                         self.send_json(409, {"error": "category_exists"})
                         return
                     category_id = f"{slugify(name)}-{uuid.uuid4().hex[:8]}"
-                    data["categories"].append({"id": category_id, "name": name, "icon": str(payload.get("icon", "◇"))[:4]})
+                    data["categories"].append({"id": category_id, "name": name, "icon": str(payload.get("icon", "◇"))[:4], **image_fields})
             save_catalog(data)
             self.send_json(200, {"ok": True})
             return
@@ -1694,6 +1718,16 @@ class MiniAppHandler(BaseHTTPRequestHandler):
             products = console_products()
             product = next((p for p in products if p.get("id") == product_id), None) if product_id else None
             values = {"brand": brand, "meta": str(payload.get("variant", ""))[:100], "name": name, "price": str(payload.get("price", "Уточняется"))[:60], "img": image or (product or {}).get("img", ""), "alt": str(payload.get("alt", name))[:150], "status": str(payload.get("status", "Под заказ"))[:50], "description": str(payload.get("description", ""))[:500]}
+            if image_fields:
+                values["image_license"] = image_fields["image_license"]
+            if isinstance(payload.get("condition_prices"), dict):
+                values["condition_prices"] = {
+                    key: value.strip()[:60] for key, value in payload["condition_prices"].items()
+                    if key in ("Как новая", "Хорошее", "Рабочая / бюджет") and isinstance(value, str) and value.strip()
+                }
+            for key, maximum in (("delivery_days", 80), ("included", 200)):
+                if isinstance(payload.get(key), str):
+                    values[key] = payload[key].strip()[:maximum]
             if product:
                 product.update(values)
             else:
@@ -1707,6 +1741,8 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                 return
             product = next((p for p in data["products"] if p.get("id") == product_id), None) if product_id else None
             values = {"category_id": category_id, "title": name, "brand": str(payload.get("brand", ""))[:60], "variant": str(payload.get("variant", ""))[:100], "price": str(payload.get("price", "Уточняется"))[:60], "status": str(payload.get("status", "Под заказ"))[:50], "image": image or (product or {}).get("image", ""), "description": str(payload.get("description", ""))[:500]}
+            if image_fields:
+                values["image_license"] = image_fields["image_license"]
             if product:
                 product.update(values)
             else:
