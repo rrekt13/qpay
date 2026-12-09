@@ -1,6 +1,7 @@
 """Qhead Mobile bot: custom console requests, digital catalog, and owner tools."""
 
 import json
+import zipfile
 import os
 import re
 import hashlib
@@ -1301,9 +1302,12 @@ class MiniAppHandler(BaseHTTPRequestHandler):
                 if name.startswith("qhead-") and accepts_gzip and encoded.is_file():
                     body = encoded.read_bytes()
                     compressed = True
+                elif immutable and not source.is_file():
+                    with zipfile.ZipFile(PUBLIC_ASSETS_DIR / "digital-artwork.zip") as archive:
+                        body = archive.read(name)
                 else:
                     body = source.read_bytes()
-            except OSError:
+            except (OSError, KeyError, zipfile.BadZipFile):
                 self.send_error(404)
                 return
             self.send_response(200)
