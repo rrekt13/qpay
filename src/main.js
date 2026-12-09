@@ -14,8 +14,9 @@ function applyTheme() {
     (.2126*parseInt(background.slice(1,3),16)+.7152*parseInt(background.slice(3,5),16)+.0722*parseInt(background.slice(5,7),16))<135 :
     tg?.colorScheme === 'dark' || (!tg?.initData && matchMedia('(prefers-color-scheme:dark)').matches);
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-  tg?.setHeaderColor?.(isDark ? '#1b2335' : '#d9dae0');
-  tg?.setBackgroundColor?.(isDark ? '#1b2335' : '#d9dae0');
+  tg?.setHeaderColor?.(isDark ? '#1e2026' : '#ffffff');
+  tg?.setBackgroundColor?.(isDark ? '#1e2026' : '#ffffff');
+  tg?.setBottomBarColor?.(isDark ? '#1e2026' : '#ffffff');
 }
 const rtl = new Map(Array.from(document.querySelectorAll('[data-en]'), node => [node,node.textContent]));
 function setLocale(locale) {
@@ -46,10 +47,11 @@ function syncButtons() {
   if (button) {
     main.hideProgress?.();
     main.setText(button.textContent.trim());
-    main.setParams?.({color:'#2E4BD8',text_color:'#FFFFFF',is_active:true});
+    main.setParams?.({color:'#FF5A1F',text_color:'#23262D',is_active:true});
     main.show();
   } else main.hide();
 }
+document.addEventListener('qhead-hero-slide',syncButtons);
 new MutationObserver(syncButtons).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; syncButtons(); }).observe($('hero-action'));
 tg?.BackButton?.onClick(closeActive);
@@ -110,6 +112,15 @@ function boot() {
   $('boot-skip').addEventListener('click',close,{once:true});
   setTimeout(close,950);
 }
+function markDock() {
+  const section = location.hash === '#digital' ? '#digital' : '#catalog';
+  for (const link of document.querySelectorAll('.dock a')) {
+    if (link.getAttribute('href') === section) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange',markDock);
+markDock();
 applyTheme();
 tg?.onEvent?.('themeChanged',applyTheme);
 try { if (localStorage.getItem('qhead_locale') === 'en') setLocale('en'); } catch {}

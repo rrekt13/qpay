@@ -13,6 +13,8 @@ let detail = null;
 let touched = false;
 let loadEpoch = 0;
 let initialLoad = true;
+let rotateTimer;
+let pointerActive = false;
 function afterPoster() {
   const run = () => {
     initialLoad = false;
@@ -51,12 +53,24 @@ export function labelHero() {
   $('hero-description').textContent = description;
   $('hero-action').textContent = action;
   $('hero-action').href = href;
+  document.dispatchEvent(new Event('qhead-hero-slide'));
 }
-export function selectSlide(index) {
+function scheduleSlide() {
+  clearTimeout(rotateTimer);
+  if (reduced.matches || pointerActive || !visible || !active || document.hidden || document.querySelector('dialog[open]')) return;
+  rotateTimer = setTimeout(() => selectSlide((slide + 1) % copy().length, true), 4000);
+}
+stage.addEventListener('pointerdown', () => { pointerActive = true; scheduleSlide(); });
+for (const name of ['pointerup','pointercancel']) {
+  window.addEventListener(name, () => { if (pointerActive) { pointerActive = false; scheduleSlide(); } });
+}
+new MutationObserver(scheduleSlide).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+
+export function selectSlide(index, automatic = false) {
+  scheduleSlide();
   if (index === slide) return;
-  start.hidden = true;
+  if (!automatic) { start.hidden = true; initialLoad = false; }
   slide = index;
-  initialLoad = false;
   $('shipping').hidden = slide !== 0;
   $('hero-price').hidden = slide !== 0;
   labelHero();
@@ -124,6 +138,7 @@ $('item-dialog').addEventListener('close', () => {
 const intersection = new IntersectionObserver(([entry]) => {
   const previouslyVisible = visible;
   visible = entry.isIntersecting;
+  scheduleSlide();
   if (!detail && visible) {
     if (!slot.querySelector('canvas') && !previouslyVisible) void mountHero();
     else scene?.redraw();
@@ -133,6 +148,7 @@ const intersection = new IntersectionObserver(([entry]) => {
 intersection.observe(stage);
 function pause(flag) {
   active = !flag;
+  scheduleSlide();
   scene?.setActive(active);
   if (active && !slot.querySelector('canvas') && !detail) void mountHero();
   if (active) scheduleParallax();
@@ -141,6 +157,7 @@ tg?.onEvent?.('deactivated', () => pause(true));
 tg?.onEvent?.('activated', () => pause(document.hidden));
 document.addEventListener('visibilitychange', () => pause(document.hidden || tg?.isActive === false));
 reduced.addEventListener('change', () => {
+  scheduleSlide();
   if (reduced.matches) {
     start.hidden = true;
     loadEpoch++;

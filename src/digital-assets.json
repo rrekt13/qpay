@@ -1,0 +1,210 @@
+{
+  "xbox": {
+    "name": "Xbox",
+    "webp400": "/assets/digital-xbox-400-af9b8a3e34b1.webp",
+    "avif400": "/assets/digital-xbox-400-ad68c342e5f0.avif",
+    "webp800": "/assets/digital-xbox-800-8257498396c5.webp",
+    "avif800": "/assets/digital-xbox-800-e683650318da.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCHT7/tU9t3bAAA/rQlComUSrIeY+EFYFsYa7ybefEsGzD0v7eMmH+CXvfvwutKv/Entd/JMPp44wsAbB0OER+AljgAAA=="
+  },
+  "playstation": {
+    "name": "PlayStation",
+    "webp400": "/assets/digital-playstation-400-850dba59b771.webp",
+    "avif400": "/assets/digital-playstation-400-3472901a769b.avif",
+    "webp800": "/assets/digital-playstation-800-dac96836dae7.webp",
+    "avif800": "/assets/digital-playstation-800-9e55a2ccdc72.avif",
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCNRc7744t4ZQAA/rQlComUSrIeY+FLZlsbOiLNZSEHZwrf+P42LNvUYQzw3E1/wS979+F1pV/4k9rv5Jh9PHGFgDYOT1CFWpAAAA=="
+  },
+  "steam": {
+    "name": "Steam",
+    "webp400": "/assets/digital-steam-400-2f50b1b488f7.webp",
+    "avif400": "/assets/digital-steam-400-a98455d3ae8b.avif",
+    "webp800": "/assets/digital-steam-800-9d7b28371695.webp",
+    "avif800": "/assets/digital-steam-800-30a873ec1264.avif",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB6ueotWtyfwAD+tCUKiZRKsh5j4QVPVcSVei44EwprnpDakSe9CBr/gl7378LrSr/xJ7XfyTD6eOMLAGwdDhDgAAA="
+  },
+  "apple": {
+    "name": "Apple",
+    "webp400": "/assets/digital-apple-400-3b75e83e96ab.webp",
+    "avif400": "/assets/digital-apple-400-568ec2145662.avif",
+    "webp800": "/assets/digital-apple-800-532525f20eb4.webp",
+    "avif800": "/assets/digital-apple-800-6157ed14a328.avif",
+    "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCVaJtg38AwX2AAAP60JQqJlEqyHmPYFJfvKKSqRMEQ8VfFNGEM7zO/+lwg8HbsZkv/Entd/JMPp44wsAbB0OEOAAA="
+  },
+  "google-play": {
+    "name": "Google Play",
+    "webp400": "/assets/digital-google-play-400-ddcbdc3913b9.webp",
+    "avif400": "/assets/digital-google-play-400-a13bc2feeb2a.avif",
+    "webp800": "/assets/digital-google-play-800-3ab63a800ad5.webp",
+    "avif800": "/assets/digital-google-play-800-d9e1df593ca2.avif",
+    "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCHTWprwTohs/tMAP60JQqJlEqyHmPYFJDt1k/wW4QGeGCUhCF5KwoQ0rTMzxPAtDn/pcIPB27GZL/xJ7XfyTD6eOMLAGwbkS4AAA=="
+  },
+  "nintendo": {
+    "name": "Nintendo",
+    "webp400": "/assets/digital-nintendo-400-a366aaf5309d.webp",
+    "avif400": "/assets/digital-nintendo-400-e97f4ecc728a.avif",
+    "webp800": "/assets/digital-nintendo-800-38ff56484492.webp",
+    "avif800": "/assets/digital-nintendo-800-8f5f2bbe77fa.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCMMzS/BVY79Obb2mAA/rQlComUSrIeY+EFT1T3Npmsl677V8eqYUcSYIc3/S4QeDt2MyX/iT2u/kmH08cYWANg3OHAAA=="
+  },
+  "telegram": {
+    "name": "Telegram",
+    "webp400": "/assets/digital-telegram-400-bbdd59d8d7a0.webp",
+    "avif400": "/assets/digital-telegram-400-6cf3859f1343.avif",
+    "webp800": "/assets/digital-telegram-800-c2b9bb587874.webp",
+    "avif800": "/assets/digital-telegram-800-71ecb3fa6703.avif",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCNRu9DcIneVlFQAAD+tCUKiZRKsh5j4QVSwz1YoUCcPSZjc1sYPzTecC0fw/6XCDwduxmS/8Se138kw+njjCwBsG6jSAAA"
+  },
+  "spotify": {
+    "name": "Spotify",
+    "webp400": "/assets/digital-spotify-400-2f36c0aa9b44.webp",
+    "avif400": "/assets/digital-spotify-400-2bd2af3310c4.avif",
+    "webp800": "/assets/digital-spotify-800-f5f91dacac38.webp",
+    "avif800": "/assets/digital-spotify-800-01e49c3e6632.avif",
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCYYVFyf4rnt1m6AAD+tCUKiZRKsh5jzgs/aSU16K1ZwCEdxh4vZxE49SYDuHJ/an+lwg8HbsZkv/Entd/JMPp44wsAbBuAAAA="
+  },
+  "youtube": {
+    "name": "YouTube",
+    "webp400": "/assets/digital-youtube-400-90457698ee7d.webp",
+    "avif400": "/assets/digital-youtube-400-015646369bdc.avif",
+    "webp800": "/assets/digital-youtube-800-34d3f817114e.webp",
+    "avif800": "/assets/digital-youtube-800-3fd4511220d7.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB7T6jRa+v4SosgAP60JQqJlEqyHmPYFJEK7ySfDVsTq12hxI0ObUiT0rbf8Eve/fhdaVf+JPa7+SYfTxxhYA2DcWEAAA=="
+  },
+  "discord": {
+    "name": "Discord",
+    "webp400": "/assets/digital-discord-400-8bdb0bfb34e8.webp",
+    "avif400": "/assets/digital-discord-400-3508489a565e.avif",
+    "webp800": "/assets/digital-discord-800-792f1363ea20.webp",
+    "avif800": "/assets/digital-discord-800-2e8df0cbf352.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB6ugz4KQo7wAAA/rQlComUSrIeY+EFT2TuPof9/iwSbylqx8o8XSS4zP9LhB4O3YzJf+JPa7+SYfTxxhYA2DceBoAAAA=="
+  },
+  "netflix": {
+    "name": "Netflix",
+    "webp400": "/assets/digital-netflix-400-50148f108954.webp",
+    "avif400": "/assets/digital-netflix-400-6854d20fcea2.avif",
+    "webp800": "/assets/digital-netflix-800-60756ce58a5c.webp",
+    "avif800": "/assets/digital-netflix-800-484f1df81beb.avif",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB7GUMu9N7CZ2AAAP60JQqJlEqyHmPhBZWF8fibjwqNkG+b/BrlNXmY0tPX/8Eve/fhdaVf+JPa7+SYfTxxhYA2DdPAAAAA"
+  },
+  "roblox": {
+    "name": "Roblox",
+    "webp400": "/assets/digital-roblox-400-e0838a9b74ed.webp",
+    "avif400": "/assets/digital-roblox-400-7beec632327b.avif",
+    "webp800": "/assets/digital-roblox-800-f40c679cd77b.webp",
+    "avif800": "/assets/digital-roblox-800-79bd9fda60e5.avif",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCVaICmmi4tjl2kgAD+tCUKiZRKsh5j4UuaMcFO0C/79/rYr8vguNzTdbVEf+CXvfvwutKv/Entd/JMPp44wsAbBuWADCAA"
+  },
+  "fortnite": {
+    "name": "Fortnite",
+    "webp400": "/assets/digital-fortnite-400-c154febf73ac.webp",
+    "avif400": "/assets/digital-fortnite-400-bb1f6ad482c0.avif",
+    "webp800": "/assets/digital-fortnite-800-b38dfd9721fa.webp",
+    "avif800": "/assets/digital-fortnite-800-47389cfd8c9b.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB7T5IvHZq0EIAA/rQlComUSrIeY+EFUp/X3yxdvmOLJ4dP3N9txvAYXP/BL3v34XWlX/iT2u/kmH08cYWANg3G3fwAAA=="
+  },
+  "pubg": {
+    "name": "PUBG Mobile",
+    "webp400": "/assets/digital-pubg-400-ab329d2f4fbc.webp",
+    "avif400": "/assets/digital-pubg-400-39aebf625536.avif",
+    "webp800": "/assets/digital-pubg-800-75bcc8a3d1d4.webp",
+    "avif800": "/assets/digital-pubg-800-cf5237cf6435.avif",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCEOGvEA+L9AAD+tCUKiZRKsh5j4huiWmvl5rZo1g/SLGIzNk6EzE0PzTecC0fY/9LhB4O3YzJf+JPa7+SYfTxxhYA2DpPZBAo0PV0AAAA="
+  },
+  "genshin": {
+    "name": "Genshin Impact",
+    "webp400": "/assets/digital-genshin-400-f3e2d48a79e7.webp",
+    "avif400": "/assets/digital-genshin-400-fc9b99b783b9.avif",
+    "webp800": "/assets/digital-genshin-800-eea10d051469.webp",
+    "avif800": "/assets/digital-genshin-800-51774e28d2f1.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCGBsW9kDkAAP60JQqJlEqyHmPYDuVANFBfoexzqUBK52jGr+6i5/pcIPB27GZL/xJ7XfyTD6eOMLAGwdDhK1PPMAAAAA=="
+  },
+  "valorant": {
+    "name": "VALORANT",
+    "webp400": "/assets/digital-valorant-400-bab3fa057a9c.webp",
+    "avif400": "/assets/digital-valorant-400-98d314f10fe7.avif",
+    "webp800": "/assets/digital-valorant-800-8386a920e2d9.webp",
+    "avif800": "/assets/digital-valorant-800-38b4e5933cbf.avif",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCWPczhYyuPwQAA/rQlComUSrIeY+FLngyE/Scgyv1g9ouhdZnYh27tTqB4nDICE1f6XCDwduxmS/8Se138kw+njjCwBsHJ6jBungAA"
+  },
+  "chatgpt": {
+    "name": "ChatGPT",
+    "webp400": "/assets/digital-chatgpt-400-c9e55291ba39.webp",
+    "avif400": "/assets/digital-chatgpt-400-c16670742a5c.avif",
+    "webp800": "/assets/digital-chatgpt-800-100e13d6da7f.webp",
+    "avif800": "/assets/digital-chatgpt-800-1afd5f00736f.avif",
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCNVYXKBtVRSJRgAAD+tCUKiZRKsh5j2BSQ7rxurD18zREtjelB+abzgWqPbz/pcIPB27GZL/xJ7XfyTD6eOMLAGwbjmVgAAAA="
+  },
+  "nvidia": {
+    "name": "GeForce NOW",
+    "webp400": "/assets/digital-nvidia-400-122aa05935f2.webp",
+    "avif400": "/assets/digital-nvidia-400-80eeb19f9ae4.avif",
+    "webp800": "/assets/digital-nvidia-800-5d478a2acf9b.webp",
+    "avif800": "/assets/digital-nvidia-800-c5b4cf41af38.avif",
+    "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAABQBACdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfBzMc/sPXI/ZVWVUW8AAP60JQqJlEqyHmPhBZaA/JxHs3JI8mttnIGl0Ljc03V/EH/BL3v34XWlX/iT2u/kmH08cYWANg5HXGDIjN+R6lv0qIAA"
+  },
+  "battlenet": {
+    "name": "Battle.net",
+    "webp400": "/assets/digital-battlenet-400-d0c6c7573a13.webp",
+    "avif400": "/assets/digital-battlenet-400-a4aa652c7926.avif",
+    "webp800": "/assets/digital-battlenet-800-81d5855ef504.webp",
+    "avif800": "/assets/digital-battlenet-800-79c5aad79d3c.avif",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCVyZz4mXMAAP60JQqJlEqyHmPhS1kEzFgmg41Or7cgESudoxq/uouf6XCDwduxmS/8Se138kw+njjCwBtyxTXxhvKNCQ8O4y9KYQAA"
+  },
+  "razer": {
+    "name": "Razer Gold",
+    "webp400": "/assets/digital-razer-400-31dfecbe11a7.webp",
+    "avif400": "/assets/digital-razer-400-8832e23e9671.avif",
+    "webp800": "/assets/digital-razer-800-100bed559b27.webp",
+    "avif800": "/assets/digital-razer-800-c97d1d9d5655.avif",
+    "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCTAt2rqxxbG+sAAP60JQqJlEqyHmPhBVKfqEqnxRMJML50m1s3MFC4fmm84BCRr/0uEHg7djMl/4k9rv5Jh9PHGFgDYOT1CDpvv9gA"
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "webp400": "/assets/digital-tiktok-400-2d9f868c01e0.webp",
+    "avif400": "/assets/digital-tiktok-400-af44d5688ef4.avif",
+    "webp800": "/assets/digital-tiktok-800-080fb6e17070.webp",
+    "avif800": "/assets/digital-tiktok-800-38598d22300d.avif",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfB7kErULed0rEsAAP60JQqJlEqyHmPhS54Mha+SuHp34q6onQbxObzfEHIY+/4Je9+/C60q/8Se138kw+njjCwBsG6eAAAA"
+  },
+  "mobile-legends": {
+    "name": "Mobile Legends",
+    "webp400": "/assets/digital-mobile-legends-400-5bbe47566d15.webp",
+    "avif400": "/assets/digital-mobile-legends-400-03dd8c0e5046.avif",
+    "webp800": "/assets/digital-mobile-legends-800-3e06896ed928.webp",
+    "avif800": "/assets/digital-mobile-legends-800-6f3305c9affb.avif",
+    "placeholder": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCGBvbXuy7AAAD+tCUKiZRKsh5j2BSUgDjGp1faQJeL0D9J7Xranl/0uEHg7djMl/4k9rv5Jh9PHGFgDYOhwlVksAAAAA=="
+  },
+  "ea-sports": {
+    "name": "EA Sports FC",
+    "webp400": "/assets/digital-ea-sports-400-bb1f28e057a7.webp",
+    "avif400": "/assets/digital-ea-sports-400-ac2f0c11126d.avif",
+    "webp800": "/assets/digital-ea-sports-800-e2822c8ee758.webp",
+    "avif800": "/assets/digital-ea-sports-800-7891f0e71319.avif",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCHTKgKtTUKCwAA/rQlComUSrIeY+EFYFsbQyNtKV2QLIR3h1eav6CNE7hR4ukpWav9LhB4O3YzJf+JPa7+SYfTxxhYA2Dk9ROrAQw2AAA="
+  },
+  "crunchyroll": {
+    "name": "Crunchyroll",
+    "webp400": "/assets/digital-crunchyroll-400-988c1749a9cf.webp",
+    "avif400": "/assets/digital-crunchyroll-400-30c83dd8791d.avif",
+    "webp800": "/assets/digital-crunchyroll-800-63f8423d54e2.webp",
+    "avif800": "/assets/digital-crunchyroll-800-fcb22b62c944.avif",
+    "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCGK4fhQAD+tCUKiZRKsh5j2BSQ7bi0gLQbd+wuqjOLVFydOHpf28aNn/gl7378LrSr/xJ7XfyTD6eOMLAG3G8Y7nxWD/rWLI5KLFgAAAA="
+  },
+  "exitlag": {
+    "name": "ExitLag",
+    "webp400": "/assets/digital-exitlag-400-8f7f19cfabd6.webp",
+    "avif400": "/assets/digital-exitlag-400-6f18728b2adb.avif",
+    "webp800": "/assets/digital-exitlag-800-d0e1829d8a9e.webp",
+    "avif800": "/assets/digital-exitlag-800-4f4d7adb496f.avif",
+    "placeholder": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCRu54Ckk2OLVxAAP60JQqJlEqyHmPhS1kEzIL35ADA344P1c9MzPE7/XBP/4Je9+/C60q/8Se138kw+njjCwBsG422IAAA"
+  },
+  "digital": {
+    "name": "Цифровой товар",
+    "webp400": "/assets/digital-digital-400-cc7132ddd385.webp",
+    "avif400": "/assets/digital-digital-400-7c2c1760f53a.avif",
+    "webp800": "/assets/digital-digital-800-29a9bb88b707.webp",
+    "avif800": "/assets/digital-digital-800-4e2861420810.avif",
+    "placeholder": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoYAA8APtFUo0uoJKMhsAgBABoJYgAAXfCGBuLr+Q4Gfw4AAP60JQqJlEqyHmPYDuU9Emg5fAgzYVXyjxdJSvhf/BL3v34XWlX/iT2u/kmH08cYWANg31RQoEOSyHGrwAA="
+  }
+}

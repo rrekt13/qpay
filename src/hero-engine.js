@@ -1,3 +1,4 @@
+import digitalAssets from './digital-assets.json';
 import {
   ACESFilmicToneMapping, BoxGeometry, CanvasTexture, DirectionalLight, Group, Mesh,
   MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PMREMGenerator, Scene,
@@ -31,7 +32,7 @@ export function createEngine(onDrag) {
   const camera = new PerspectiveCamera(34,1,.1,100);
   camera.position.set(.15,3.1,8.7);
   camera.lookAt(0,.6,0);
-  const light = new DirectionalLight(0xfff5e6,2.4);
+  const light = new DirectionalLight(0xffffff,2.4);
   light.position.set(-3,6,4);
   scene.add(light);
 
@@ -82,19 +83,19 @@ export function createEngine(onDrag) {
     if (tick === previousScreen) return;
     previousScreen = tick;
     const {ctx,texture} = screen;
-    ctx.fillStyle = '#24341f';
+    ctx.fillStyle = '#23262d';
     ctx.fillRect(0,0,512,256);
     for (let y=12;y<256;y+=12) for (let x=12;x<512;x+=12) {
-      ctx.fillStyle = (x/12+y/12+tick)%25 === 0 ? '#a6b480' : '#3c4b2f';
+      ctx.fillStyle = (x/12+y/12+tick)%25 === 0 ? '#ff5a1f' : '#3e424a';
       ctx.fillRect(x,y,3,3);
     }
-    ctx.fillStyle = '#dce7b3';
+    ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.font = 'bold 85px sans-serif';
     ctx.fillText('Qhead',256,144);
-    ctx.fillStyle = '#afbc8f';
+    ctx.fillStyle = '#f2f3f5';
     ctx.fillRect(136,172,240,3);
-    ctx.fillStyle = '#e1ebbf';
+    ctx.fillStyle = '#f2f3f5';
     ctx.fillRect(136+tick*2.4,170,14,7);
     texture.needsUpdate = true;
   }
@@ -142,13 +143,13 @@ export function createEngine(onDrag) {
   }
   async function cardScene() {
     const group = new Group();
-    const assets = ['hero-xbox.webp','hero-ps.webp','hero-steam.webp'];
-    const textures = await Promise.all(assets.map(file => new TextureLoader().loadAsync('/assets/' + file).catch(() => null)));
+    const assets = [digitalAssets.xbox.webp800,digitalAssets.playstation.webp800,digitalAssets.steam.webp800];
+    const textures = await Promise.all(assets.map(file => new TextureLoader().loadAsync(file).catch(() => null)));
     textures.forEach((texture,i) => {
       if (texture) texture.colorSpace = SRGBColorSpace;
-      const edge = new MeshStandardMaterial({color:0x202b3c,roughness:.6});
-      const front = new MeshBasicMaterial({map:texture,color:texture ? 0xffffff : 0x536581,toneMapped:false});
-      const card = new Mesh(new BoxGeometry(1.36,2,.05),[edge,edge,edge,edge,front,edge]);
+      const edge = new MeshStandardMaterial({color:0x23262d,roughness:.6});
+      const front = new MeshBasicMaterial({map:texture,color:texture ? 0xffffff : 0xf2f3f5,toneMapped:false});
+      const card = new Mesh(new BoxGeometry(1.65,1.03,.05),[edge,edge,edge,edge,front,edge]);
       card.position.set((i-1)*1.14,.72 + (i === 1 ? .13 : 0),i === 1 ? .32 : 0);
       card.rotation.z = (1-i)*.17;
       group.add(card);

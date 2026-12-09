@@ -1,8 +1,11 @@
 import {$, tg, apiGet, apiPost, esc, tr, cloudGet, cloudSet, icon, notify} from './shared.js';
+import digitalAssets from './digital-assets.json';
+import {storeMark} from './store-marks.js';
 import {defaultProducts, defaultDigitalCategories, defaultDigitalProducts} from './fallback.js';
 
 let products = defaultProducts;
 let categories = defaultDigitalCategories;
+let consoleCategories = [];
 let digital = defaultDigitalProducts;
 let brand = '';
 let category = '';
@@ -11,27 +14,55 @@ const saved = new Set();
 let availability = new Set();
 export const getProduct = (type, id) => (type === 'digital' ? digital : products).find(p => String(p.id) === id);
 const consoleIcon = icon('<rect x="4" y="3" width="16" height="9" rx="2"/><path d="M4 12h16l2 6a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3zM6 16h4m-2-2v4m8-2h2"/>');
-const cardIcon = icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-14 5h5"/>');
 const poster = '/assets/hero-preview.webp';
 const localConsoles = new Set(['2dsxl', '3dsxl', 'dslite', 'gbasp', 'psp1000']);
 
-function imageUrl(raw) {
-  if (!raw) return '';
+export function imageUrl(raw) {
+  if (typeof raw !== 'string' || !raw) return '';
   try {
     const url = new URL(raw, location.href);
-    if (/(?:^|\.)(pngwing\.com|toppng\.com|wikimedia\.org)$/i.test(url.hostname)) return '';
     if (url.origin === location.origin && /^\/(assets|uploads|public\/assets)\//.test(url.pathname)) return url.pathname;
-    if (url.protocol === 'https:') return url.href;
-    if (/^data:image\/(png|jpeg|webp);base64,/i.test(raw)) return raw;
   } catch {}
   return '';
 }
-export function photo(p, type, detail = false) {
-  const digitalCard = type === 'digital';
-  const digitalImages = {'psn-card':'hero-ps.webp','xbox-card':'hero-xbox.webp','steam-card':'hero-steam.webp'};
-  const fallback = digitalCard && digitalImages[p.id] ? '/assets/' + digitalImages[p.id] : !digitalCard && localConsoles.has(p.id) ? '/assets/console-' + p.id + '.webp' : p.id === 'new3dsxl' ? poster : '';
-  const source = imageUrl(digitalCard ? p.image : p.img) || fallback;
-  const placeholder = digitalCard ? cardIcon : consoleIcon;
+const serviceTokens = {
+  psn:'playstation', playstation:'playstation', xbox:'xbox', gamepass:'xbox',
+  nso:'nintendo', nintendo:'nintendo', steam:'steam', apple:'apple', 'google-play':'google-play',
+  telegram:'telegram', spotify:'spotify', youtube:'youtube', discord:'discord', netflix:'netflix',
+  robux:'roblox', roblox:'roblox', fortnite:'fortnite', pubg:'pubg', genshin:'genshin', valorant:'valorant',
+  chatgpt:'chatgpt', openai:'chatgpt', geforce:'nvidia', nvidia:'nvidia', battlenet:'battlenet',
+  razer:'razer', tiktok:'tiktok', 'mobile-legends':'mobile-legends', fc:'ea-sports', 'ea-sports':'ea-sports',
+  crunchyroll:'crunchyroll', exitlag:'exitlag'
+};
+function digitalArtwork(p) {
+  const normalize = v => String(v || '').toLowerCase().replace(/\./g,'').replace(/[^a-z0-9]+/g,'-');
+  for (const label of [p.id,p.brand,p.name]) {
+    const key = normalize(label);
+    const match = Object.keys(serviceTokens).find(token => key === token || key.startsWith(token + '-'));
+    if (match) return digitalAssets[serviceTokens[match]];
+  }
+  return null;
+}
+function digitalPicture(p, detail, priority) {
+  const own = digitalArtwork(p);
+  const custom = imageUrl(p.image);
+  const fallback = '<span class="photo-placeholder digital-card-fallback"' + (custom || own ? ' hidden' : '') +
+    ' aria-hidden="true"><strong>' + esc(own?.name || p.brand || p.name) + '</strong></span>';
+  if (!custom && !own) return fallback;
+  const loading = priority ? 'fetchpriority="high"' : detail ? '' : 'loading="lazy"';
+  const alt = esc('Иллюстрация цифрового товара «' + p.name + '»');
+  const image = (url,srcset='') => '<img src="' + esc(url) + '"' + srcset + ' alt="' + alt +
+    '" width="800" height="500" decoding="async" ' + loading + '>';
+  if (custom) return '<picture class="digital-art">' + image(custom) + '</picture>' + fallback;
+  return '<picture class="digital-art" style="--preview:url(' + own.placeholder + ')"><source type="image/avif" srcset="' +
+    own.avif400 + ' 400w, ' + own.avif800 + ' 800w" sizes="(max-width:650px) 50vw, 280px">' +
+    image(own.webp400,' srcset="' + own.webp400 + ' 400w, ' + own.webp800 + ' 800w" sizes="(max-width:650px) 50vw, 280px"') + '</picture>' + fallback;
+}
+export function photo(p, type, detail = false, priority = false) {
+  if (type === 'digital') return digitalPicture(p, detail, priority);
+  const fallback = localConsoles.has(p.id) ? '/assets/console-' + p.id + '.webp' : p.id === 'new3dsxl' ? poster : '';
+  const source = imageUrl(p.img) || fallback;
+  const placeholder = p.brand ? storeMark('brand',p.brand) : consoleIcon;
   const img = source ? '<img src="' + esc(source) + '" alt="' + esc(p.name) + '" width="360" height="250" ' +
     (detail ? '' : 'loading="lazy" ') + 'decoding="async">' : '';
   const optimized = /^\/assets\/console-[a-z0-9]+\.webp$/.test(source);
@@ -95,15 +126,15 @@ function toggleFavorite(type,id) {
   renderCatalog();
 }
 
-function tile(p,type) {
+function tile(p,type,index) {
   const sub = type === 'digital' ? p.variant : p.meta || p.brand;
-  return '<article class="product"><figure>' + photo(p,type) + '</figure><div class="tag"><h3>' + esc(p.name) + '</h3>' +
+  return '<article class="product' + (type === 'digital' ? ' digital-product' : '') + '"><figure>' + photo(p,type,false,type === 'digital' && index === 0 && location.hash === '#digital') + '</figure><div class="tag"><h3>' + esc(p.name) + '</h3>' +
     (sub ? '<small>' + metadata(sub) + '</small>' : '') +
     '<span class="lcd">' + priceLabel(p.price) + '</span>' +
     '<button class="text-button" data-item="' + esc(p.id) + '" data-type="' + type + '">' + tr('Подробнее','Details') + '</button></div></article>';
 }
-function filter(value, label, data, selected) {
-  return '<button class="filter' + (selected ? ' active' : '') + '" aria-pressed="' + selected + '" data-' + data + '="' + esc(value) + '">' + esc(label) + '</button>';
+function filter(value, label, data, selected, mark = "") {
+  return '<button class="filter' + (selected ? ' active' : '') + '" aria-pressed="' + selected + '" data-' + data + '="' + esc(value) + '">' + mark + esc(label) + '</button>';
 }
 export function renderCatalog({controls = true} = {}) {
   const query = $('store-search').value.trim().toLocaleLowerCase();
@@ -114,13 +145,13 @@ export function renderCatalog({controls = true} = {}) {
   if (controls) {
     const all = tr('Все','All');
     const brands = [...new Set(products.map(p => p.brand).filter(Boolean))];
-    $('filters').innerHTML = filter('', all, 'brand', !brand) + brands.map(b => filter(b,b,'brand',brand === b)).join('') +
+    $('filters').innerHTML = filter('', all, 'brand', !brand) + brands.map(b => filter(b,b,'brand',brand === b,storeMark('brand',b,'',consoleCategories.find(c=>c.name === b)?.image))).join('') +
       filter('yes', tr('Избранное','Favorites'), 'favorites', favoritesOnly);
     $('digital-filters').innerHTML = filter('',all,'category',!category) +
-      categories.map(c => filter(c.id,c.name,'category',category === c.id)).join('');
+      categories.map(c => filter(c.id,c.name,'category',category === c.id,storeMark('category',c.name,c.id,c.image))).join('');
   }
   $('products').innerHTML = cons.map(p => tile(p,'console')).join('');
-  $('digital-products').innerHTML = goods.map(p => tile(p,'digital')).join('');
+  $('digital-products').innerHTML = goods.map((p,i) => tile(p,'digital',i)).join('');
   $('empty').hidden = Boolean(cons.length || goods.length || !query);
   const featured = products.find(p => p.id === 'new3dsxl');
   $('hero-price').innerHTML = featured ? priceLabel(featured.price) : 'New Nintendo 3DS XL';
@@ -130,6 +161,7 @@ export async function refreshSharedCatalog() {
     const data = await apiGet('/api/catalog');
     products = data.consoleProducts || products;
     categories = data.categories || categories;
+    consoleCategories = data.consoleCategories || consoleCategories;
     digital = (data.digitalProducts || digital).map(p => ({...p, name:p.name || p.title}));
     if (!products.some(p => p.brand === brand)) brand = '';
     if (!categories.some(c => c.id === category)) category = '';
@@ -201,5 +233,6 @@ document.addEventListener('error', event => {
   const placeholder = media.parentElement.querySelector('.photo-placeholder');
   if (placeholder) { media.hidden = true; placeholder.hidden = false; }
 }, true);
+
 
 

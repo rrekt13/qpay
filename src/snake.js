@@ -9,16 +9,16 @@ const vectors = [[0,-1],[-1,0],[0,1],[1,0]];
 const paths = ['m6 14 6-6 6 6','m14 6-6 6 6 6','m6 10 6 6 6-6','m10 6 6 6-6 6'];
 const equal = (a,b) => a[0] === b[0] && a[1] === b[1];
 function draw() {
-  ctx.fillStyle = '#28331f';
+  ctx.fillStyle = '#23262d';
   ctx.fillRect(0,0,canvas.width,canvas.height);
   for (let x = 0; x < grid; x++) for (let y = 0; y < grid; y++) {
-    ctx.fillStyle = '#35422b';
+    ctx.fillStyle = '#353840';
     ctx.fillRect(x*tile+2,y*tile+2,tile-4,tile-4);
   }
-  ctx.fillStyle = '#afbc8f';
+  ctx.fillStyle = '#f2f3f5';
   for (const [x,y] of body) ctx.fillRect(x*tile+1,y*tile+1,tile-2,tile-2);
   if (food) {
-    ctx.fillStyle = '#f0b429';
+    ctx.fillStyle = '#ff5a1f';
     ctx.fillRect(food[0]*tile+2,food[1]*tile+2,tile-4,tile-4);
   }
 }

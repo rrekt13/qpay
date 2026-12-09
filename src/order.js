@@ -50,7 +50,7 @@ export function updateMainButton() {
   const onOrder = dialog.open && (!active || openDialogs.at(-1) === dialog) && $('complete').hidden;
   if (!onOrder) { main.hide(); return; }
   main.setText(sending ? tr('Отправляем','Sending') : step ? tr('Отправить заказ','Send order') : tr('Продолжить','Continue'));
-  main.setParams?.({color:'#2E4BD8',text_color:'#FFFFFF',is_active:!sending});
+  main.setParams?.({color:'#FF5A1F',text_color:'#23262D',is_active:!sending});
   if (sending) main.showProgress?.(false); else main.hideProgress?.();
   main.show();
 }
