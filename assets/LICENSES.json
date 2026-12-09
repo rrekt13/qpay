@@ -1,0 +1,218 @@
+{
+  "xbox": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "playstation": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "steam": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "apple": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "google-play": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "nintendo": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "telegram": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "spotify": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "youtube": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "discord": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "netflix": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "roblox": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "fortnite": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "pubg": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "genshin": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "valorant": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "chatgpt": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "nvidia": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "battlenet": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "razer": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "tiktok": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "mobile-legends": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "ea-sports": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "crunchyroll": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "exitlag": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "digital": {
+    "source": "assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  },
+  "hero-cards": {
+    "source": "Компоновка трёх собственных плашек Xbox, PlayStation и Steam из assets/source/services.json",
+    "terms": "Оригинальная графика проекта Qhead Mobile. Для витрины разрешено использовать, изменять и пересобирать. Название сервиса используется для идентификации товара.",
+    "termsUrl": null,
+    "author": "Qhead Mobile",
+    "checked": "2026-12-10",
+    "canModify": true
+  }
+}
